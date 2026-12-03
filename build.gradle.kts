@@ -39,6 +39,10 @@ kotlin {
     }
 }
 
+dependencies {
+    commonTestImplementation(kotlin("test"))
+}
+
 private val runRegex = """^runJvmDay(\d+)([a|b])$""".toRegex()
 
 private val runTasks = tasks.named { taskName -> runRegex.matches(taskName) }

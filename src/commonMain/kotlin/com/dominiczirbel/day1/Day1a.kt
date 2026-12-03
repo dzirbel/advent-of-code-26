@@ -1,12 +1,16 @@
 package com.dominiczirbel.day1
 
+import java.nio.file.Path
 import kotlin.io.path.Path
 import kotlin.io.path.useLines
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day1.txt" }
+    println(day1a(path = Path(path)))
+}
 
-    val result = Path(path).useLines { lines ->
+fun day1a(path: Path): Int {
+    return path.useLines { lines ->
         val frequencies = mutableMapOf<Int, Int>()
         for (line in lines) {
             val id = line.toInt()
@@ -19,6 +23,4 @@ fun main(args: Array<String>) {
             .map { (id, _) -> id }
             .reduce { acc, id -> acc * id }
     }
-
-    println(result)
 }
