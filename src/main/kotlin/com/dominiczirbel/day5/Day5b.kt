@@ -11,25 +11,22 @@ fun main(args: Array<String>) {
 }
 
 fun day5b(reader: Reader): Int {
-    val buttons = reader.readText().split(' ').map { Day5Button.from(it) }
+    val buttons = reader.readText().split(' ').map { Day5Button(it) }
 
     val used = mutableSetOf<Int>()
-    val frontier = mutableSetOf(0)
-
+    var frontier = setOf(0)
     while (frontier.isNotEmpty()) {
-        val next = buildSet {
+        frontier = buildSet {
             for (input in frontier) {
                 for (button in buttons) {
-                    button.apply(input)
-                        .takeIf { it < 10_000 && it !in used }
-                        ?.let { add(it) }
+                    val result = button.apply(input)
+                    if (result < 10_000 && result !in used) {
+                        add(result)
+                        used.add(result)
+                    }
                 }
             }
         }
-
-        frontier.clear()
-        frontier += next
-        used += next
     }
 
     return used.sum()
