@@ -1,8 +1,5 @@
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.plugin.KotlinCompilation
-
 plugins {
-    alias(libs.plugins.jetbrains.kotlin.multiplatform)
+    kotlin("jvm") version "2.2.21"
 }
 
 repositories {
@@ -11,61 +8,39 @@ repositories {
 
 kotlin {
     jvmToolchain(21)
-
-    val mainRegex = Regex("""fun\s+main\s*\(""")
-    val mainClassFiles: List<File> = sourceSets.flatMap { sourceSet ->
-        files(sourceSet.kotlin.srcDirs).flatMap { srcDir ->
-            files(srcDir)
-                .asFileTree
-                .matching { include("**/*.kt") }
-                .filter { file ->
-                    file.useLines { lines ->
-                        lines.any { line -> line.contains(mainRegex) }
-                    }
-                }
-                .map { file -> file.relativeTo(srcDir) }
-        }
-    }
-
-    jvm {
-        @OptIn(ExperimentalKotlinGradlePluginApi::class)
-        binaries {
-            for (file in mainClassFiles) {
-                executable(KotlinCompilation.MAIN_COMPILATION_NAME, file.nameWithoutExtension.lowercase()) {
-                    mainClass.set("${file.path.removeSuffix(".${file.extension}")}Kt")
-                }
-            }
-        }
-    }
 }
 
 dependencies {
-    commonTestImplementation(kotlin("test"))
+    testImplementation(kotlin("test"))
 }
 
-private val runRegex = """^runJvmDay(\d+)([ab])$""".toRegex()
-
-private val runTasks = tasks.named { taskName -> runRegex.matches(taskName) }
-
-runTasks.configureEach {
-    outputs.upToDateWhen { false }
-}
-
-private data class Day(val num: Int, val half: Char) : Comparable<Day> {
-    override fun compareTo(other: Day) = num.compareTo(other.num).takeIf { it != 0 } ?: half.compareTo(other.half)
-}
-
-// execute days one-by-one, in order
-runTasks
-    .sortedBy { task ->
-        val (day, half) = checkNotNull(runRegex.matchEntire(task.name)).destructured
-        Day(num = day.toInt(), half = half.first())
+// Each Day<number><a|b>.kt file is an entry point, with its package matching its source path.
+val sourceDir = file("src/main/kotlin")
+val dayPattern = Regex("""Day(\d+)[ab]""")
+val runTasks = fileTree(sourceDir) { include("**/Day*.kt") }
+    .filter { dayPattern.matches(it.nameWithoutExtension) }
+    .sortedWith(
+        compareBy<File> { dayPattern.matchEntire(it.nameWithoutExtension)!!.groupValues[1].toInt() }
+            .thenBy { it.nameWithoutExtension.last() }
+    )
+    .map { file ->
+        tasks.register<JavaExec>("run${file.nameWithoutExtension}") {
+            group = "application"
+            description = "Run ${file.nameWithoutExtension}."
+            classpath = sourceSets.main.get().runtimeClasspath
+            mainClass.set(
+                file.relativeTo(sourceDir).invariantSeparatorsPath.removeSuffix(".kt").replace('/', '.') + "Kt"
+            )
+            javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+        }
     }
-    .zipWithNext { previous, next -> next.mustRunAfter(previous) }
+
+// Run days sequentially, ordered by day number and then part.
+runTasks.zipWithNext { previous, next -> next.configure { mustRunAfter(previous) } }
 
 tasks.register("runAll") {
     group = "application"
-    description = "Run all executable binaries."
+    description = "Run all days in order."
 
-    dependsOn(runTasks.named { taskName -> taskName != name })
+    dependsOn(runTasks)
 }

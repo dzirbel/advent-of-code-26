@@ -10,7 +10,7 @@
       </option>
       <option name="taskNames">
         <list>
-          <option value="runJvmDay3b" />
+          <option value="runDay3b" />
         </list>
       </option>
       <option name="vmOptions" />
