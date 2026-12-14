@@ -57,32 +57,57 @@ private enum class Direction { UP, DOWN, RIGHT, LEFT }
 
 private fun aStar(region: List<CharArray>, robots: List<Location>): Int {
     val costs = findCosts(region)
+
+    // heuristic guess of the cost to move from a set of locations to the goal
     fun h(locations: List<Location>) = locations.maxOf { costs[it.row][it.col] }
 
+    // cheapest path from the start to a particular set of robot locations
     val g = mutableMapOf(robots to 0)
+
+    // f[node] = g[node] + h[node]; best guess as to the cost of a path going through a set of locations
     val f = mutableMapOf(robots to h(robots))
 
-    val frontier = PriorityQueue<List<Location>>(Comparator.comparing { f.getValue(it) })
-    frontier.add(robots)
+    data class Node(
+        /** Locations of the robots at this node in the graph. */
+        val locations: List<Location>,
+
+        /** Value of g when the node was created. */
+        val g: Int,
+
+        /** Value of f when the node was created. */
+        val f: Int,
+    ) {
+        fun move(direction: Direction): List<Location>? {
+            var anyMoved = false
+            return locations.map { location ->
+                location.move(direction)
+                    .takeIf { costs[it.row][it.col] >= 0 }
+                    ?.also { anyMoved = true }
+                    ?: location
+            }.takeIf { anyMoved }
+        }
+    }
+
+    val frontier = PriorityQueue<Node>(Comparator.comparing { it.f })
+    frontier.add(Node(robots, 0, h(robots)))
 
     while (frontier.isNotEmpty()) {
-        val current = frontier.remove()
-        val gCurrent = g.getValue(current)
+        val node = frontier.remove()
+        val gCurrent = g.getValue(node.locations)
 
-        if (h(current) == 0) return gCurrent
+        // skip nodes with out-of-date cheapest path
+        if (node.g != gCurrent) continue
+
+        if (h(node.locations) == 0) return gCurrent
 
         for (direction in Direction.entries) {
-            val neighbor = current.map { location ->
-                location.move(direction).takeIf { costs[it.row][it.col] >= 0 } ?: location
-            }
-            if (neighbor == current) continue
-
-            if (gCurrent + 1 < g.getOrDefault(neighbor, Int.MAX_VALUE)) {
-                g[neighbor] = gCurrent + 1
-                f[neighbor] = gCurrent + 1 + h(neighbor)
-
-                frontier.remove(neighbor)
-                frontier.add(neighbor)
+            val neighbor = node.move(direction) ?: continue
+            val neighborG = gCurrent + 1
+            if (neighborG < g.getOrDefault(neighbor, Int.MAX_VALUE)) {
+                val neighborF = neighborG + h(neighbor)
+                g[neighbor] = neighborG
+                f[neighbor] = neighborF
+                frontier.add(Node(locations = neighbor, g = neighborG, f = neighborF))
             }
         }
     }
@@ -102,8 +127,7 @@ private fun findCosts(region: List<CharArray>): Array<IntArray> {
                 if (region[row][col] == 'S') add(Location(row, col))
             }
         }
-    }.toMutableList()
-    var cost = 0
+    }.toMutableSet()
 
     fun visit(row: Int, col: Int): Location? {
         if (costs[row][col] >= 0) return null
@@ -111,8 +135,9 @@ private fun findCosts(region: List<CharArray>): Array<IntArray> {
         return Location(row = row, col = col)
     }
 
+    var cost = 0
     while (frontier.isNotEmpty()) {
-        val newFrontier = buildList {
+        val newFrontier = buildSet {
             for ((row, col) in frontier) {
                 costs[row][col] = cost
 
