@@ -1,16 +1,17 @@
 package com.dominiczirbel.day1
 
-import java.nio.file.Path
+import java.io.Reader
 import kotlin.io.path.Path
-import kotlin.io.path.useLines
+import kotlin.io.path.bufferedReader
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day1.txt" }
-    println(day1b(path = Path(path)))
+    val result = Path(path).bufferedReader().use { reader -> day1b(reader) }
+    println(result)
 }
 
-fun day1b(path: Path): Int {
-    return path.useLines { lines ->
+fun day1b(reader: Reader): Int {
+    return reader.useLines { lines ->
         val frequencies = mutableMapOf<Int, Int>()
         for (line in lines) {
             val id = line.toInt()
