@@ -1,18 +1,18 @@
 package com.dominiczirbel.day3
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.readLines
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 import kotlin.math.min
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day3.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day3b(reader) }
+    val result = sourceOf(path).use { source -> day3b(source) }
     println(result)
 }
 
-fun day3b(reader: Reader): ULong {
-    val lines = reader.readLines()
+fun day3b(source: Source): ULong {
+    val lines = source.readLines()
 
     val grid = Array(size = lines.size) { i ->
         BooleanArray(size = lines[i].length) { j -> lines[i][j] == '#' }

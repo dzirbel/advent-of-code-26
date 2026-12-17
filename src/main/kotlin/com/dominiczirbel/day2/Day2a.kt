@@ -1,20 +1,19 @@
 package com.dominiczirbel.day2
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
+import kotlinx.io.readCodePointValue
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day2.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day2a(reader) }
+    val result = sourceOf(path).use { source -> day2a(source) }
     println(result)
 }
 
-fun day2a(reader: Reader): ULong {
+fun day2a(source: Source): ULong {
     var distance = 0uL
-    var byte = reader.read()
-    while (byte != -1) {
-        distance += when (byte.toChar()) {
+    while (!source.exhausted()) {
+        distance += when (val char = Char(source.readCodePointValue())) {
             'r' -> 6u - (distance % 6u)
             'o' -> 6u - ((distance + 5u) % 6u)
             'y' -> 6u - ((distance + 4u) % 6u)
@@ -22,9 +21,8 @@ fun day2a(reader: Reader): ULong {
             'b' -> 6u - ((distance + 2u) % 6u)
             'v' -> 6u - ((distance + 1u) % 6u)
             '\n' -> break
-            else -> error("unexpected character: ${byte.toChar()}")
+            else -> error("unexpected character: $char")
         }
-        byte = reader.read()
     }
     return distance
 }

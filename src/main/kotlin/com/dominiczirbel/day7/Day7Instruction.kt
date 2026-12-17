@@ -29,7 +29,7 @@ sealed interface Day7Instruction {
             check(words[1] == "is")
 
             if (words[2] == "at") {
-                val (x, y) = words[3].split(',')
+                val [x, y] = words[3].split(',')
                 return Location(id = id, location = Day7Location(x = x.toInt(), y = y.toInt()))
             }
 
@@ -40,7 +40,7 @@ sealed interface Day7Instruction {
                 return Between(id = id, ref1 = ref1, ref2 = ref2)
             }
 
-            val (x, y) = words[2].split(',')
+            val [x, y] = words[2].split(',')
             check(words[3] == "from")
             val ref = Day7Id(words[4])
             return Offset(id = id, offset = Day7Location(x = x.toInt(), y = y.toInt()), ref = ref)

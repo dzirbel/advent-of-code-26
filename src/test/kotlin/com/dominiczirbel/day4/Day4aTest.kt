@@ -1,7 +1,6 @@
 package com.dominiczirbel.day4
 
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.sourceOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -15,6 +14,6 @@ class Day4aTest {
         assertEquals(1, day4("??b?????"))
         assertEquals(1, day4("???"))
 
-        assertEquals(8005, Path("inputs/day4.txt").bufferedReader().use { reader -> day4a(reader) })
+        assertEquals(8005, sourceOf("inputs/day4.txt").use { source -> day4a(source) })
     }
 }

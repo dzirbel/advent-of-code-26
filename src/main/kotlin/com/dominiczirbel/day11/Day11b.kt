@@ -1,17 +1,17 @@
 package com.dominiczirbel.day11
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.readLines
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day11.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day11b(reader) }
+    val result = sourceOf(path).use { source -> day11b(source) }
     println(result)
 }
 
-fun day11b(reader: Reader): Long {
-    val instructions = reader.readLines().map { Instruction.parse(it) }
+fun day11b(source: Source): Long {
+    val instructions = source.readLines().map { Instruction.parse(it) }
 
     return instructions
         .reversed()

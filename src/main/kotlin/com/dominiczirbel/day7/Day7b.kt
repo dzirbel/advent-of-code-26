@@ -1,18 +1,18 @@
 package com.dominiczirbel.day7
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.readLines
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 import kotlin.math.roundToInt
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day7.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day7b(reader) }
+    val result = sourceOf(path).use { source -> day7b(source) }
     println(result)
 }
 
-fun day7b(reader: Reader): Day7Location {
-    val instructions = reader.readLines().map { line -> Day7Instruction.from(line) }
+fun day7b(source: Source): Day7Location {
+    val instructions = source.readLines().map { line -> Day7Instruction.from(line) }
     val variables = instructions.flatMap { instruction ->
         when (instruction) {
             is Day7Instruction.Location -> listOf(instruction.id)
@@ -53,7 +53,7 @@ fun day7b(reader: Reader): Day7Location {
         row
     }
 
-    val (x, y) = array.gaussJordan(goal = variables.indexOf(Day7Id("X")), numConstants = 2)
+    val [x, y] = array.gaussJordan(goal = variables.indexOf(Day7Id("X")), numConstants = 2)
     return Day7Location(x = x.roundToInt(), y = y.roundToInt())
 }
 

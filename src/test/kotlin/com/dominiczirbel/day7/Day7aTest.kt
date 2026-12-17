@@ -1,8 +1,7 @@
 package com.dominiczirbel.day7
 
-import java.io.StringReader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.sourceOf
+import com.dominiczirbel.sourceOfText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -20,10 +19,10 @@ class Day7aTest {
             D is between E and B
         """.trimIndent()
 
-        assertEquals(Day7Location(x = 10185, y = 13797), day7a(StringReader(case1)))
+        assertEquals(Day7Location(x = 10185, y = 13797), day7a(sourceOfText(case1)))
         assertEquals(
             Day7Location(x = 15286, y = 14726),
-            Path("inputs/day7.txt").bufferedReader().use { reader -> day7a(reader) },
+            sourceOf("inputs/day7.txt").use { source -> day7a(source) },
         )
     }
 }

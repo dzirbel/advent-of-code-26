@@ -1,22 +1,21 @@
 package com.dominiczirbel.day6
 
-import java.io.Reader
+import com.dominiczirbel.lineSequence
+import kotlinx.io.Source
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 typealias Day6Grid = Map<Int, Set<Int>>
 
-fun Reader.parseDay6Grid(): Day6Grid {
+fun Source.parseDay6Grid(): Day6Grid {
     return buildMap<Int, MutableSet<Int>> {
-        useLines { lines ->
-            for (line in lines) {
-                val (head, tail) = line.split('-')
-                val base = head.toInt()
-                for (neighborString in tail.split(',')) {
-                    val neighbor = neighborString.toInt()
-                    getOrPut(base) { mutableSetOf() }.add(neighbor)
-                    getOrPut(neighbor) { mutableSetOf() }.add(base)
-                }
+        for (line in lineSequence()) {
+            val [head, tail] = line.split('-')
+            val base = head.toInt()
+            for (neighborString in tail.split(',')) {
+                val neighbor = neighborString.toInt()
+                getOrPut(base) { mutableSetOf() }.add(neighbor)
+                getOrPut(neighbor) { mutableSetOf() }.add(base)
             }
         }
     }

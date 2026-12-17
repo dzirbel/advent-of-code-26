@@ -1,29 +1,27 @@
 package com.dominiczirbel.day10
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.lineSequence
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day10.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day10a(reader) }
+    val result = sourceOf(path).use { source -> day10a(source) }
     println(result)
 }
 
-fun day10a(reader: Reader): ULong {
+fun day10a(source: Source): ULong {
     val regions: List<List<CharArray>> = buildList {
-        reader.useLines { lines ->
-            val region = mutableListOf<CharArray>()
-            for (line in lines) {
-                if (line.isEmpty()) {
-                    add(region.toList())
-                    region.clear()
-                } else {
-                    region += line.toCharArray()
-                }
+        val region = mutableListOf<CharArray>()
+        for (line in source.lineSequence()) {
+            if (line.isEmpty()) {
+                add(region.toList())
+                region.clear()
+            } else {
+                region += line.toCharArray()
             }
-            add(region.toList())
         }
+        add(region.toList())
     }
 
     return regions.fold(1uL) { acc, region ->

@@ -1,17 +1,17 @@
 package com.dominiczirbel.day9
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.readLines
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day9.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day9b(reader) }
+    val result = sourceOf(path).use { source -> day9b(source) }
     println(result)
 }
 
-fun day9b(reader: Reader): ULong {
-    val lines = reader.readLines()
+fun day9b(source: Source): ULong {
+    val lines = source.readLines()
     val board: Array<Array<Set<Char>>> = Array(lines.size) { i ->
         lines[i]
             .map { char -> if (char == '.') setOf('-', '|', 'F', '7', 'L', 'J') else setOf(char) }

@@ -1,8 +1,7 @@
 package com.dominiczirbel.day4
 
-import java.io.StringReader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.sourceOf
+import com.dominiczirbel.sourceOfText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -26,8 +25,8 @@ class Day4bTest {
             ?r??v?r
         """.trimIndent()
 
-        assertEquals(16, day4b(StringReader(test)))
+        assertEquals(16, day4b(sourceOfText(test)))
 
-        assertEquals(1965, Path("inputs/day4.txt").bufferedReader().use { reader -> day4b(reader) })
+        assertEquals(1965, sourceOf("inputs/day4.txt").use { source -> day4b(source) })
     }
 }

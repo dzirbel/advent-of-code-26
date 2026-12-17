@@ -1,13 +1,12 @@
 package com.dominiczirbel.day8
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day8.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day8a(reader) }
+    val result = sourceOf(path).use { source -> day8a(source) }
     println(result)
 }
 
-fun day8a(reader: Reader): String = day8(Day8Input.from(reader))
+fun day8a(source: Source): String = day8(Day8Input.from(source))

@@ -1,6 +1,7 @@
 package com.dominiczirbel.day8
 
-import java.io.Reader
+import com.dominiczirbel.readLines
+import kotlinx.io.Source
 
 data class Day8Input(
     val seed: String,
@@ -8,8 +9,8 @@ data class Day8Input(
     val passwordLength: ULong,
 ) {
     companion object {
-        fun from(reader: Reader): Day8Input {
-            val values = reader.readLines().associate { line ->
+        fun from(source: Source): Day8Input {
+            val values = source.readLines().associate { line ->
                 line.split(": ", limit = 2).let { it[0] to it[1] }
             }
 

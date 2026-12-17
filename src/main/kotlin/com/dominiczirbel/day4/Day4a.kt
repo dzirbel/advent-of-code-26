@@ -1,17 +1,17 @@
 package com.dominiczirbel.day4
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.readLines
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day4.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day4a(reader) }
+    val result = sourceOf(path).use { source -> day4a(source) }
     println(result)
 }
 
-fun day4a(reader: Reader): Int {
-    return reader.readLines().sumOf { line -> day4(line = line) }
+fun day4a(source: Source): Int {
+    return source.readLines().sumOf { line -> day4(line = line) }
 }
 
 fun day4(line: String): Int {

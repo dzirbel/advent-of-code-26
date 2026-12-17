@@ -1,23 +1,22 @@
 package com.dominiczirbel.day6
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day6.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day6a(reader) }
+    val result = sourceOf(path).use { source -> day6a(source) }
     println(result)
 }
 
-fun day6a(reader: Reader): Int {
-    val grid = reader.parseDay6Grid()
+fun day6a(source: Source): Int {
+    val grid = source.parseDay6Grid()
 
     val width = grid.width
     check(width % 2 == 1) // must be odd to have a perfect center
 
     // start at an arbitrary corner
-    var node = grid.entries.first { (_, neighbors) -> neighbors.size == 2 }.key
+    var node = grid.entries.first { [_, neighbors] -> neighbors.size == 2 }.key
 
     var previous = -1
     repeat(width / 2) {

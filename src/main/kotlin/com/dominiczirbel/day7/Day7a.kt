@@ -1,17 +1,17 @@
 package com.dominiczirbel.day7
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.readLines
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day7.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day7a(reader) }
+    val result = sourceOf(path).use { source -> day7a(source) }
     println(result)
 }
 
-fun day7a(reader: Reader): Day7Location {
-    val instructions = reader.readLines()
+fun day7a(source: Source): Day7Location {
+    val instructions = source.readLines()
         .associate { line ->
             val instruction = Day7Instruction.from(line)
             instruction.id to instruction

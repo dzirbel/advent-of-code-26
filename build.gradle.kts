@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.2.21"
+    kotlin("jvm") version "2.5.0"
 }
 
 repositories {
@@ -11,6 +11,8 @@ kotlin {
 }
 
 dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-io-core:0.9.3")
+
     testImplementation(kotlin("test"))
 }
 

@@ -1,24 +1,23 @@
 package com.dominiczirbel.day6
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day6.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day6b(reader) }
+    val result = sourceOf(path).use { source -> day6b(source) }
     println(result)
 }
 
 fun day6b(
-    reader: Reader,
+    source: Source,
     needle: Int = 2026,
     alignment: Map<Int, Pair<Int, Int>> = mapOf(1 to (47 to 30), 2 to (29 to 59), 3 to (56 to 35)),
 ): Pair<Int, Int> {
-    val grid = reader.parseDay6Grid()
+    val grid = source.parseDay6Grid()
 
     val candidates = alignment.entries
-        .map { (node, point) -> point.chessboardBall(distance = grid.bfs(node, needle)) }
+        .map { [node, point] -> point.chessboardBall(distance = grid.bfs(node, needle)) }
         .intersection()
 
     check(candidates.size == 1) { "could not determine needle location; candidates: $candidates" }

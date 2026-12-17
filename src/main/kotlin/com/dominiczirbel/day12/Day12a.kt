@@ -1,27 +1,27 @@
 package com.dominiczirbel.day12
 
-import java.io.Reader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.readLines
+import com.dominiczirbel.sourceOf
+import kotlinx.io.Source
 
 fun main(args: Array<String>) {
     val path = args.getOrElse(0) { "inputs/day12.txt" }
-    val result = Path(path).bufferedReader().use { reader -> day12a(reader) }
+    val result = sourceOf(path).use { source -> day12a(source) }
     println(result)
 }
 
-fun day12a(reader: Reader, expansions: Int = 8): Long {
-    val rooms: Map<Char, Room> = reader.readLines()
+fun day12a(source: Source, expansions: Int = 8): Long {
+    val rooms: Map<Char, Room> = source.readLines()
         .splitBy("", "")
         .map { split -> Room.parse(split) }
         .associateBy { it.name }
     val baseRoomSize = rooms.values.first().size
 
-    var roomMap: Map<Char, List<Path>> = rooms.mapValues { (_, room) -> room.mundanePaths() }
+    var roomMap: Map<Char, List<Path>> = rooms.mapValues { [_, room] -> room.mundanePaths() }
     var roomSize = baseRoomSize
 
     repeat(expansions + 1) {
-        val expanded = roomMap.mapValues { (room, _) ->
+        val expanded = roomMap.mapValues { [room, _] ->
             rooms.getValue(room).expandedPaths(roomMap = roomMap, roomSize = roomSize)
         }
         roomSize *= baseRoomSize

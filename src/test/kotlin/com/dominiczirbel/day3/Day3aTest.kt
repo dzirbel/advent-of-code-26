@@ -1,8 +1,7 @@
 package com.dominiczirbel.day3
 
-import java.io.StringReader
-import kotlin.io.path.Path
-import kotlin.io.path.bufferedReader
+import com.dominiczirbel.sourceOf
+import com.dominiczirbel.sourceOfText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -25,9 +24,9 @@ class Day3aTest {
             #####
         """.trimIndent()
 
-        assertEquals(1u, day3a(StringReader(case1)))
-        assertEquals(30u, day3a(StringReader(case2)))
+        assertEquals(1u, day3a(sourceOfText(case1)))
+        assertEquals(30u, day3a(sourceOfText(case2)))
 
-        assertEquals(382u, Path("inputs/day3.txt").bufferedReader().use { reader -> day3a(reader) })
+        assertEquals(382u, sourceOf("inputs/day3.txt").use { source -> day3a(source) })
     }
 }

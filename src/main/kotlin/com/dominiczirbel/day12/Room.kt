@@ -122,10 +122,10 @@ class Room(
         queue.add(start to 0L)
 
         while (queue.isNotEmpty()) {
-            val (u, cachedDist) = queue.remove()
+            val [u, cachedDist] = queue.remove()
             if (dist.getValue(u) < cachedDist) continue
 
-            for ((neighbor, distance) in graph.edges.getValue(u)) {
+            for ([neighbor, distance] in graph.edges.getValue(u)) {
                 val alt = dist.getValue(u) + distance
                 if (alt < dist.getOrDefault(neighbor, Long.MAX_VALUE)) {
                     dist[neighbor] = alt
@@ -185,7 +185,7 @@ class Room(
         private val nameRegex = """Room "([a-zA-Z0-9])":""".toRegex()
 
         fun parse(lines: List<String>): Room {
-            val (header, recursive, mundane) = lines.splitBy("").toList()
+            val [header, recursive, mundane] = lines.splitBy("").toList()
             val name = requireNotNull(nameRegex.matchEntire(header.single())).groupValues[1].single()
             return Room(
                 name = name,

@@ -39,7 +39,7 @@ fun Day5Button(text: String): Day5Button {
         trimmed == "bksp" -> Backspace
         trimmed == "oct" -> Octal
         trimmed.length == 1 -> Append(value = trimmed.toInt())
-        trimmed.contains("->") -> trimmed.split("->").let { (a, b) -> Replace(a, b) }
+        trimmed.contains("->") -> trimmed.split("->").let { [a, b] -> Replace(a, b) }
         else -> error("unrecognized button $text")
     }
 }
