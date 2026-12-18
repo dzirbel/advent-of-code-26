@@ -16,33 +16,20 @@ dependencies {
     testImplementation(kotlin("test"))
 }
 
-// Each Day<number><a|b>.kt file is an entry point, with its package matching its source path.
-val sourceDir = file("src/main/kotlin")
-val dayPattern = Regex("""Day(\d+)[ab]""")
-val runTasks = fileTree(sourceDir) { include("**/Day*.kt") }
-    .filter { dayPattern.matches(it.nameWithoutExtension) }
-    .sortedWith(
-        compareBy<File> { dayPattern.matchEntire(it.nameWithoutExtension)!!.groupValues[1].toInt() }
-            .thenBy { it.nameWithoutExtension.last() }
-    )
-    .map { file ->
-        tasks.register<JavaExec>("run${file.nameWithoutExtension}") {
-            group = "application"
-            description = "Run ${file.nameWithoutExtension}."
-            classpath = sourceSets.main.get().runtimeClasspath
-            mainClass.set(
-                file.relativeTo(sourceDir).invariantSeparatorsPath.removeSuffix(".kt").replace('/', '.') + "Kt"
-            )
-            javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
-        }
-    }
-
-// Run days sequentially, ordered by day number and then part.
-runTasks.zipWithNext { previous, next -> next.configure { mustRunAfter(previous) } }
-
-tasks.register("runAll") {
+private fun registerRun(name: String, entryPoint: String) = tasks.register<JavaExec>(name) {
     group = "application"
-    description = "Run all days in order."
+    description = "Run ${name.removePrefix("run").let { if (it.isEmpty() || it == "All") "all days" else it }}"
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass.set("com.dominiczirbel.$entryPoint")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
 
-    dependsOn(runTasks)
+registerRun("run", "MainKt")
+registerRun("runAll", "MainKt")
+
+val dayPattern = Regex("""Day(\d+)[ab]\.kt""")
+for (file in fileTree("src/main")) {
+    val match = dayPattern.matchEntire(file.name) ?: continue
+    val name = file.nameWithoutExtension
+    registerRun("run$name", "day${match.groupValues[1]}.${name}Kt")
 }

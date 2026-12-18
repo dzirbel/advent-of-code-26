@@ -1,14 +1,10 @@
 package com.dominiczirbel.day4
 
 import com.dominiczirbel.readLines
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.runDay
 import kotlinx.io.Source
 
-fun main(args: Array<String>) {
-    val path = args.getOrElse(0) { "inputs/day4.txt" }
-    val result = sourceOf(path).use { source -> day4a(source) }
-    println(result)
-}
+fun main(args: Array<String>) = runDay("4a", args)
 
 fun day4a(source: Source): Int {
     return source.readLines().sumOf { line -> day4(line = line) }

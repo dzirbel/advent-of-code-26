@@ -1,15 +1,11 @@
 package com.dominiczirbel.day10
 
 import com.dominiczirbel.lineSequence
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.runDay
 import kotlinx.io.Source
 import java.util.*
 
-fun main(args: Array<String>) {
-    val path = args.getOrElse(0) { "inputs/day10.txt" }
-    val result = sourceOf(path).use { source -> day10b(source) }
-    println(result)
-}
+fun main(args: Array<String>) = runDay("10b", args)
 
 fun day10b(source: Source): ULong {
     val regions: List<List<CharArray>> = buildList {

@@ -1,15 +1,11 @@
 package com.dominiczirbel.day7
 
 import com.dominiczirbel.readLines
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.runDay
 import kotlinx.io.Source
 import kotlin.math.roundToInt
 
-fun main(args: Array<String>) {
-    val path = args.getOrElse(0) { "inputs/day7.txt" }
-    val result = sourceOf(path).use { source -> day7b(source) }
-    println(result)
-}
+fun main(args: Array<String>) = runDay("7b", args)
 
 fun day7b(source: Source): Day7Location {
     val instructions = source.readLines().map { line -> Day7Instruction.from(line) }

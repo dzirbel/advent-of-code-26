@@ -1,14 +1,10 @@
 package com.dominiczirbel.day12
 
 import com.dominiczirbel.readLines
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.runDay
 import kotlinx.io.Source
 
-fun main(args: Array<String>) {
-    val path = args.getOrElse(0) { "inputs/day12.txt" }
-    val result = sourceOf(path).use { source -> day12a(source) }
-    println(result)
-}
+fun main(args: Array<String>) = runDay("12a", args)
 
 fun day12a(source: Source, expansions: Int = 8): Long {
     val rooms: Map<Char, Room> = source.readLines()

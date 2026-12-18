@@ -1,15 +1,11 @@
 package com.dominiczirbel.day3
 
 import com.dominiczirbel.readLines
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.runDay
 import kotlinx.io.Source
 import kotlin.math.min
 
-fun main(args: Array<String>) {
-    val path = args.getOrElse(0) { "inputs/day3.txt" }
-    val result = sourceOf(path).use { source -> day3a(source) }
-    println(result)
-}
+fun main(args: Array<String>) = runDay("3a", args)
 
 fun day3a(source: Source): ULong {
     val lines = source.readLines()

@@ -1,14 +1,10 @@
 package com.dominiczirbel.day1
 
 import com.dominiczirbel.lineSequence
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.runDay
 import kotlinx.io.Source
 
-fun main(args: Array<String>) {
-    val path = args.getOrElse(0) { "inputs/day1.txt" }
-    val result = sourceOf(path).use { source -> day1a(source) }
-    println(result)
-}
+fun main(args: Array<String>) = runDay("1a", args)
 
 fun day1a(source: Source): Int {
     val frequencies = mutableMapOf<Int, Int>()

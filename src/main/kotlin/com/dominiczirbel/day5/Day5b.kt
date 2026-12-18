@@ -1,14 +1,10 @@
 package com.dominiczirbel.day5
 
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.runDay
 import kotlinx.io.Source
 import kotlinx.io.readString
 
-fun main(args: Array<String>) {
-    val path = args.getOrElse(0) { "inputs/day5.txt" }
-    val result = sourceOf(path).use { source -> day5b(source) }
-    println(result)
-}
+fun main(args: Array<String>) = runDay("5b", args)
 
 fun day5b(source: Source): Int {
     val buttons = source.readString().split(' ').map { Day5Button(it) }

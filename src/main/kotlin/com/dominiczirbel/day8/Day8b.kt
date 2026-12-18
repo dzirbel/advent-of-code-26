@@ -1,13 +1,9 @@
 package com.dominiczirbel.day8
 
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.runDay
 import kotlinx.io.Source
 
-fun main(args: Array<String>) {
-    val path = args.getOrElse(0) { "inputs/day8.txt" }
-    val result = sourceOf(path).use { source -> day8b(source) }
-    println(result)
-}
+fun main(args: Array<String>) = runDay("8b", args)
 
 fun day8b(source: Source): String {
     val input = Day8Input.from(source)

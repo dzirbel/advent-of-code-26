@@ -1,14 +1,10 @@
 package com.dominiczirbel.day2
 
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.runDay
 import kotlinx.io.Source
 import kotlinx.io.readCodePointValue
 
-fun main(args: Array<String>) {
-    val path = args.getOrElse(0) { "inputs/day2.txt" }
-    val result = sourceOf(path).use { source -> day2b(source) }
-    println(result)
-}
+fun main(args: Array<String>) = runDay("2b", args)
 
 fun day2b(source: Source): ULong {
     val counts = IntArray(size = 6)
