@@ -6,8 +6,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day10aTest {
+
     @Test
-    fun test() {
+    fun example() {
         val region1 = """
             ###################
             #@#...#@....#@....#
@@ -46,6 +47,8 @@ class Day10aTest {
         assertEquals(36uL, day10a(region2.asSource()))
         assertEquals(48uL, day10a(region3.asSource()))
         assertEquals(48384uL, day10a(allRegions.asSource()))
-        assertEquals(37190016000uL, day10a(InputSource(day = 10)))
     }
+
+    @Test
+    fun solution() = assertEquals(37190016000uL, day10a(InputSource(day = 10)))
 }

@@ -6,20 +6,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day9bTest {
+
     @Test
-    fun test() {
+    fun example() {
         val case1 = """
-            F-7
-            |#|
-            L-J
-        """.trimIndent()
-
-        val case1b = """
-            ..
-            ..
-        """.trimIndent()
-
-        val case2 = """
             ...#..
             ......
             F...F.
@@ -28,7 +18,7 @@ class Day9bTest {
             ...#..
         """.trimIndent()
 
-        val case3 = """
+        val case2 = """
             ..........
             .|.F..|...
             ..|....-..
@@ -41,10 +31,31 @@ class Day9bTest {
             ..........
         """.trimIndent()
 
-        assertEquals(50104uL, day9b(case1.asSource()))
-        assertEquals(20060uL, day9b(case1b.asSource()))
-        assertEquals(662985uL, day9b(case2.asSource()))
-        assertEquals(2663193uL, day9b(case3.asSource()))
-        assertEquals(8697144750uL, day9b(InputSource(day = 9)))
+        assertEquals(662985uL, day9b(case1.asSource()))
+        assertEquals(2663193uL, day9b(case2.asSource()))
+    }
+
+    @Test
+    fun solution() = assertEquals(8697144750uL, day9b(InputSource(day = 9)))
+
+    @Test
+    fun alreadyCompleteLoop() {
+        val case = """
+            F-7
+            |#|
+            L-J
+        """.trimIndent()
+
+        assertEquals(50104uL, day9b(case.asSource()))
+    }
+
+    @Test
+    fun emptyTwoByTwoBoard() {
+        val case = """
+            ..
+            ..
+        """.trimIndent()
+
+        assertEquals(20060uL, day9b(case.asSource()))
     }
 }

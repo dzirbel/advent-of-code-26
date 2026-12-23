@@ -6,8 +6,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day9aTest {
+
     @Test
-    fun test() {
+    fun example() {
         val case1 = """
             F-7
             |#|
@@ -39,6 +40,8 @@ class Day9aTest {
         assertEquals(50104uL, day9a(case1.asSource()))
         assertEquals(290521uL, day9a(case2.asSource()))
         assertEquals(1853455uL, day9a(case3.asSource()))
-        assertEquals(7987654246uL, day9a(InputSource(day = 9)))
     }
+
+    @Test
+    fun solution() = assertEquals(7987654246uL, day9a(InputSource(day = 9)))
 }

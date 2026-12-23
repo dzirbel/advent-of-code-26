@@ -6,9 +6,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day6bTest {
+
     @Test
-    fun test() {
-        val case1 = """
+    fun example() {
+        val case = """
             7-8
             6-9,8
             1-4,6
@@ -17,16 +18,24 @@ class Day6bTest {
             3-1
             8-3
         """.trimIndent()
-        val case1Alignment = mapOf(1 to (11 to 20), 2 to (10 to 22), 3 to (12 to 20))
+        val alignment = mapOf(1 to (11 to 20), 2 to (10 to 22), 3 to (12 to 20))
 
+        assertEquals(12 to 22, day6b(case.asSource(), needle = 7, alignment = alignment))
+    }
+
+    @Test
+    fun solution() = assertEquals(30 to 52, day6b(InputSource(day = 6)))
+
+    @Test
+    fun fiveByFiveGrid() {
         /*
         1  2  3  4  5
         6  7  8  9  10
         11 12 13 14 15
         16 17 18 19 20
         21 22 23 24 25
-         */
-        val case2 = """
+        */
+        val grid = """
             1-2,6
             2-3,7
             3-4,8
@@ -51,12 +60,10 @@ class Day6bTest {
             23-24
             24-25
         """.trimIndent()
-        val case2Alignment1 = mapOf(1 to (0 to 0), 5 to (4 to 0), 21 to (0 to 4))
-        val case2Alignment2 = mapOf(1 to (0 to 0), 3 to (2 to 0), 12 to (1 to 2))
+        val alignment1 = mapOf(1 to (0 to 0), 5 to (4 to 0), 21 to (0 to 4))
+        val alignment2 = mapOf(1 to (0 to 0), 3 to (2 to 0), 12 to (1 to 2))
 
-        assertEquals(12 to 22, day6b(case1.asSource(), needle = 7, alignment = case1Alignment))
-        assertEquals(1 to 1, day6b(case2.asSource(), needle = 7, alignment = case2Alignment1))
-        assertEquals(1 to 1, day6b(case2.asSource(), needle = 7, alignment = case2Alignment2))
-        assertEquals(30 to 52, day6b(InputSource(day = 6)))
+        assertEquals(1 to 1, day6b(grid.asSource(), needle = 7, alignment = alignment1))
+        assertEquals(1 to 1, day6b(grid.asSource(), needle = 7, alignment = alignment2))
     }
 }

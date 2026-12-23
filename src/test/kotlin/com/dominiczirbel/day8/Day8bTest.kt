@@ -6,15 +6,17 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day8bTest {
+
     @Test
-    fun test() {
-        val case1 = """
+    fun example() {
+        val case = """
             Seed: abcde
             Password start: 60
             Password length: 8
         """.trimIndent()
-        assertEquals("edebcaac", day8b(case1.asSource()))
-
-        assertEquals("vbwtwnjvbdtqwnjv", day8b(InputSource(day = 8)))
+        assertEquals("edebcaac", day8b(case.asSource()))
     }
+
+    @Test
+    fun solution() = assertEquals("vbwtwnjvbdtqwnjv", day8b(InputSource(day = 8)))
 }

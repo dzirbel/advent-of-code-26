@@ -6,13 +6,15 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day2aTest {
+
     @Test
-    fun test() {
+    fun example() {
         assertEquals(16u, day2a("obbvb".asSource()))
         assertEquals(11u, day2a("roygbv".asSource()))
         assertEquals(30u, day2a("vbgyor".asSource()))
         assertEquals(35u, day2a("vvvvvv".asSource()))
-
-        assertEquals(3384u, day2a(InputSource(day = 2)))
     }
+
+    @Test
+    fun solution() = assertEquals(3384u, day2a(InputSource(day = 2)))
 }

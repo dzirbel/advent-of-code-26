@@ -6,8 +6,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day11aTest {
+
     @Test
-    fun test() {
+    fun example() {
         val case = """
             acc = acc + 48 if acc < 460
             acc = 1538 - acc
@@ -24,6 +25,8 @@ class Day11aTest {
         """.trimIndent()
 
         assertEquals(3545L, day11a(case.asSource()))
-        assertEquals(70726476L, day11a(InputSource(day = 11)))
     }
+
+    @Test
+    fun solution() = assertEquals(70726476L, day11a(InputSource(day = 11)))
 }

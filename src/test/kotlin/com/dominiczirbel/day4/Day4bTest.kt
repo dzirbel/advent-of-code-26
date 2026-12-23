@@ -6,9 +6,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day4bTest {
+
     @Test
-    fun test() {
-        val test = """
+    fun example() {
+        val case = """
             rro??
             ?g
             ?g???
@@ -25,8 +26,9 @@ class Day4bTest {
             ?r??v?r
         """.trimIndent()
 
-        assertEquals(16, day4b(test.asSource()))
-
-        assertEquals(1965, day4b(InputSource(day = 4)))
+        assertEquals(16, day4b(case.asSource()))
     }
+
+    @Test
+    fun solution() = assertEquals(1965, day4b(InputSource(day = 4)))
 }

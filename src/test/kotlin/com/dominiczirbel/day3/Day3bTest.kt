@@ -6,8 +6,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day3bTest {
+
     @Test
-    fun test() {
+    fun example() {
         val case1 = """
             #...#
             .....
@@ -15,6 +16,7 @@ class Day3bTest {
             .....
             #...#
         """.trimIndent()
+        assertEquals(1u, day3b(case1.asSource()))
 
         val case2 = """
             .#...
@@ -23,96 +25,71 @@ class Day3bTest {
             #....
             ...#.
         """.trimIndent()
-
-        assertEquals(1u, day3b(case1.asSource()))
         assertEquals(1u, day3b(case2.asSource()))
 
-        assertEquals(
-            1u,
-            day3b(
-                """
-                    ..#..
-                    .....
-                    #...#
-                    .....
-                    ..#..
-                """.trimIndent().asSource()
-            )
-        )
+        val case3 = """
+            ..#..
+            .....
+            #...#
+            .....
+            ..#..
+        """.trimIndent()
+        assertEquals(1u, day3b(case3.asSource()))
 
-        assertEquals(
-            1u,
-            day3b(
-                """
-                    ....#..
-                    .......
-                    #......
-                    .......
-                    ......#
-                    .......
-                    ..#....
-                """.trimIndent().asSource()
-            )
-        )
+        val case4 = """
+            ....#..
+            .......
+            #......
+            .......
+            ......#
+            .......
+            ..#....
+        """.trimIndent()
+        assertEquals(1u, day3b(case4.asSource()))
 
-        assertEquals(
-            6u,
-            day3b(
-                """
-                    #..#..#
-                    .......
-                    .......
-                    #..#..#
-                    .......
-                    .......
-                    #..#..#
-                """.trimIndent().asSource()
-            )
-        )
+        val case5 = """
+            #..#..#
+            .......
+            .......
+            #..#..#
+            .......
+            .......
+            #..#..#
+        """.trimIndent()
+        assertEquals(6u, day3b(case5.asSource()))
 
-        assertEquals(
-            6u,
-            day3b(
-                """
-                    ..#....
-                    ....#..
-                    .#....#
-                    ...#...
-                    #....#.
-                    ..#....
-                    ....#..
-                """.trimIndent().asSource()
-            )
-        )
+        val case6 = """
+            ..#....
+            ....#..
+            .#....#
+            ...#...
+            #....#.
+            ..#....
+            ....#..
+        """.trimIndent()
+        assertEquals(6u, day3b(case6.asSource()))
 
-        assertEquals(
-            5u,
-            day3b(
-                """
-                    #.###
-                    .##.#
-                    ##.##
-                    .#.#.
-                    .##.#
-                """.trimIndent().asSource()
-            )
-        )
+        val case7 = """
+            #.###
+            .##.#
+            ##.##
+            .#.#.
+            .##.#
+        """.trimIndent()
+        assertEquals(5u, day3b(case7.asSource()))
 
-        assertEquals(
-            196u,
-            day3b(
-                """
-                    #######
-                    #######
-                    #######
-                    #######
-                    #######
-                    #######
-                    #######
-                """.trimIndent().asSource()
-            )
-        )
-
-        assertEquals(1865u, day3b(InputSource(day = 3)))
+        val case8 = """
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+        """.trimIndent()
+        assertEquals(196u, day3b(case8.asSource()))
     }
+
+    @Test
+    fun solution() = assertEquals(1865u, day3b(InputSource(day = 3)))
 }

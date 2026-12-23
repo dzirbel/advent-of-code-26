@@ -6,9 +6,12 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day5bTest {
+
     @Test
-    fun test() {
+    fun example() {
         assertEquals(35332647, day5b("[9] [*9] [/2] [1->9] [oct] [bksp]".asSource()))
-        assertEquals(41068008, day5b(InputSource(day = 5)))
     }
+
+    @Test
+    fun solution() = assertEquals(41068008, day5b(InputSource(day = 5)))
 }

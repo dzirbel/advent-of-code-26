@@ -6,9 +6,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day6aTest {
+
     @Test
-    fun test() {
-        val case1 = """
+    fun example() {
+        val case = """
             7-8
             6-9,8
             1-4,6
@@ -18,6 +19,14 @@ class Day6aTest {
             8-3
         """.trimIndent()
 
+        assertEquals(6, day6a(case.asSource()))
+    }
+
+    @Test
+    fun solution() = assertEquals(1249, day6a(InputSource(day = 6)))
+
+    @Test
+    fun fiveByFiveGrid() {
         /*
         1  2  3  4  5
         6  7  8  9  10
@@ -25,7 +34,7 @@ class Day6aTest {
         16 17 18 19 20
         21 22 23 24 25
         */
-        val case2 = """
+        val grid = """
             1-2,6
             2-3,7
             3-4,8
@@ -51,8 +60,6 @@ class Day6aTest {
             24-25
         """.trimIndent()
 
-        assertEquals(6, day6a(case1.asSource()))
-        assertEquals(13, day6a(case2.asSource()))
-        assertEquals(1249, day6a(InputSource(day = 6)))
+        assertEquals(13, day6a(grid.asSource()))
     }
 }

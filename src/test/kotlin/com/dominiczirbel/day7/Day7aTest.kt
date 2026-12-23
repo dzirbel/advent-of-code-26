@@ -6,9 +6,10 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day7aTest {
+
     @Test
-    fun test() {
-        val case1 = """
+    fun example() {
+        val case = """
             A is at 10606,13707
             B is +17,-161 from A
             C is -91,+60 from D
@@ -19,7 +20,9 @@ class Day7aTest {
             D is between E and B
         """.trimIndent()
 
-        assertEquals(Day7Location(x = 10185, y = 13797), day7a(case1.asSource()))
-        assertEquals(Day7Location(x = 15286, y = 14726), day7a(InputSource(day = 7)))
+        assertEquals(Day7Location(x = 10185, y = 13797), day7a(case.asSource()))
     }
+
+    @Test
+    fun solution() = assertEquals(Day7Location(x = 15286, y = 14726), day7a(InputSource(day = 7)))
 }
