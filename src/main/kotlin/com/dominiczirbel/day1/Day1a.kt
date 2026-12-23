@@ -1,6 +1,6 @@
 package com.dominiczirbel.day1
 
-import com.dominiczirbel.lineSequence
+import com.dominiczirbel.readLines
 import com.dominiczirbel.runDay
 import kotlinx.io.Source
 
@@ -8,7 +8,7 @@ fun main(args: Array<String>) = runDay("1a", args)
 
 fun day1a(source: Source): Int {
     val frequencies = mutableMapOf<Int, Int>()
-    for (line in source.lineSequence()) {
+    for (line in source.readLines()) {
         val id = line.toInt()
         frequencies.compute(id) { _, count -> (count ?: 0) + 1 }
     }

@@ -1,7 +1,7 @@
 package com.dominiczirbel.day6
 
-import com.dominiczirbel.sourceOf
-import com.dominiczirbel.sourceOfText
+import com.dominiczirbel.InputSource
+import com.dominiczirbel.asSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -54,9 +54,9 @@ class Day6bTest {
         val case2Alignment1 = mapOf(1 to (0 to 0), 5 to (4 to 0), 21 to (0 to 4))
         val case2Alignment2 = mapOf(1 to (0 to 0), 3 to (2 to 0), 12 to (1 to 2))
 
-        assertEquals(12 to 22, day6b(sourceOfText(case1), needle = 7, alignment = case1Alignment))
-        assertEquals(1 to 1, day6b(sourceOfText(case2), needle = 7, alignment = case2Alignment1))
-        assertEquals(1 to 1, day6b(sourceOfText(case2), needle = 7, alignment = case2Alignment2))
-        assertEquals(30 to 52, sourceOf("inputs/day6.txt").use { source -> day6b(source) })
+        assertEquals(12 to 22, day6b(case1.asSource(), needle = 7, alignment = case1Alignment))
+        assertEquals(1 to 1, day6b(case2.asSource(), needle = 7, alignment = case2Alignment1))
+        assertEquals(1 to 1, day6b(case2.asSource(), needle = 7, alignment = case2Alignment2))
+        assertEquals(30 to 52, day6b(InputSource(day = 6)))
     }
 }

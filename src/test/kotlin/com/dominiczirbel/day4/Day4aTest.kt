@@ -1,19 +1,20 @@
 package com.dominiczirbel.day4
 
-import com.dominiczirbel.sourceOf
+import com.dominiczirbel.InputSource
+import com.dominiczirbel.asSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class Day4aTest {
     @Test
     fun test() {
-        assertEquals(3, day4("rgbrgbrgbr"))
-        assertEquals(2, day4("?rv"))
-        assertEquals(5, day4("o??v???y"))
-        assertEquals(4, day4("??bg?v??"))
-        assertEquals(1, day4("??b?????"))
-        assertEquals(1, day4("???"))
+        assertEquals(3, day4a("rgbrgbrgbr".asSource()))
+        assertEquals(2, day4a("?rv".asSource()))
+        assertEquals(5, day4a("o??v???y".asSource()))
+        assertEquals(4, day4a("??bg?v??".asSource()))
+        assertEquals(1, day4a("??b?????".asSource()))
+        assertEquals(1, day4a("???".asSource()))
 
-        assertEquals(8005, sourceOf("inputs/day4.txt").use { source -> day4a(source) })
+        assertEquals(8005, day4a(InputSource(day = 4)))
     }
 }

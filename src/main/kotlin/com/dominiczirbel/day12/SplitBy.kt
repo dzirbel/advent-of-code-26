@@ -1,5 +1,6 @@
 package com.dominiczirbel.day12
 
+// TODO make this an operator on Sequence?
 fun <T> List<T>.splitBy(vararg values: T): Sequence<List<T>> {
     val list = this
     return sequence {

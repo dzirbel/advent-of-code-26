@@ -23,6 +23,7 @@ import com.dominiczirbel.day8.day8a
 import com.dominiczirbel.day8.day8b
 import com.dominiczirbel.day9.day9a
 import com.dominiczirbel.day9.day9b
+import kotlinx.io.files.Path
 import kotlin.time.measureTimedValue
 
 internal val solutions = mapOf(
@@ -61,8 +62,8 @@ fun main(args: Array<String>) {
 
 internal fun runDay(id: String, args: Array<String> = emptyArray()) {
     val solve = requireNotNull(solutions[id]) { "Unknown solution '$id'. Available: ${solutions.keys}" }
-    val path = args.firstOrNull() ?: "inputs/day${id.dropLast(1)}.txt"
-    val (value, duration) = sourceOf(path).use { source ->
+    val source = args.firstOrNull()?.let { Path(it).asSource() } ?: InputSource(day = id.dropLast(1).toInt())
+    val (value, duration) = source.use { source ->
         measureTimedValue { solve(source) }
     }
     println("Day $id: $value ($duration)")

@@ -8,7 +8,7 @@ import kotlin.math.min
 fun main(args: Array<String>) = runDay("3a", args)
 
 fun day3a(source: Source): ULong {
-    val lines = source.readLines()
+    val lines = source.readLines().toList()
 
     val grid = Array(size = lines.size) { i ->
         BooleanArray(size = lines[i].length) { j -> lines[i][j] == '#' }

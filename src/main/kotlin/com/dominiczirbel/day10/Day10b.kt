@@ -1,6 +1,6 @@
 package com.dominiczirbel.day10
 
-import com.dominiczirbel.lineSequence
+import com.dominiczirbel.readLines
 import com.dominiczirbel.runDay
 import kotlinx.io.Source
 import java.util.*
@@ -10,7 +10,7 @@ fun main(args: Array<String>) = runDay("10b", args)
 fun day10b(source: Source): ULong {
     val regions: List<List<CharArray>> = buildList {
         val region = mutableListOf<CharArray>()
-        for (line in source.lineSequence()) {
+        for (line in source.readLines()) {
             if (line.isEmpty()) {
                 add(region.toList())
                 region.clear()

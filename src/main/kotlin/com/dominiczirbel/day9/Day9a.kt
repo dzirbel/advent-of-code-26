@@ -7,7 +7,7 @@ import kotlinx.io.Source
 fun main(args: Array<String>) = runDay("9a", args)
 
 fun day9a(source: Source): ULong {
-    val lines = source.readLines()
+    val lines = source.readLines().toList()
     val board: Array<CharArray> = Array(lines.size) { lines[it].toCharArray() }
 
     val downConnectors = setOf('|', 'F', '7')

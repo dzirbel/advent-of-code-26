@@ -7,7 +7,7 @@ import kotlinx.io.Source
 fun main(args: Array<String>) = runDay("9b", args)
 
 fun day9b(source: Source): ULong {
-    val lines = source.readLines()
+    val lines = source.readLines().toList()
     val board: Array<Array<Set<Char>>> = Array(lines.size) { i ->
         lines[i]
             .map { char -> if (char == '.') setOf('-', '|', 'F', '7', 'L', 'J') else setOf(char) }

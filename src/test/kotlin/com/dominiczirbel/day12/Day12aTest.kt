@@ -1,7 +1,7 @@
 package com.dominiczirbel.day12
 
-import com.dominiczirbel.sourceOf
-import com.dominiczirbel.sourceOfText
+import com.dominiczirbel.InputSource
+import com.dominiczirbel.asSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -81,15 +81,15 @@ class Day12aTest {
             ##.##
         """.trimIndent()
 
-        assertEquals(2, day12a(sourceOfText(case1), expansions = -1))
-        assertEquals(8, day12a(sourceOfText(case1), expansions = 0))
-        assertEquals(26, day12a(sourceOfText(case1), expansions = 1))
+        assertEquals(2, day12a(case1.asSource(), expansions = -1))
+        assertEquals(8, day12a(case1.asSource(), expansions = 0))
+        assertEquals(26, day12a(case1.asSource(), expansions = 1))
 
-        assertEquals(6, day12a(sourceOfText(case2), expansions = -1))
-        assertEquals(40, day12a(sourceOfText(case2), expansions = 0))
-        assertEquals(222, day12a(sourceOfText(case2), expansions = 1))
-        assertEquals(19472200, day12a(sourceOfText(case2)))
+        assertEquals(6, day12a(case2.asSource(), expansions = -1))
+        assertEquals(40, day12a(case2.asSource(), expansions = 0))
+        assertEquals(222, day12a(case2.asSource(), expansions = 1))
+        assertEquals(19472200, day12a(case2.asSource()))
 
-        assertEquals(941195205437408L, sourceOf("inputs/day12.txt").use { source -> day12a(source) })
+        assertEquals(941195205437408L, day12a(InputSource(day = 12)))
     }
 }

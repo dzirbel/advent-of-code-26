@@ -7,7 +7,7 @@ import kotlinx.io.Source
 fun main(args: Array<String>) = runDay("11b", args)
 
 fun day11b(source: Source): Long {
-    val instructions = source.readLines().map { Instruction.parse(it) }
+    val instructions = source.readLines().map { Instruction.parse(it) }.toList()
 
     return instructions
         .reversed()

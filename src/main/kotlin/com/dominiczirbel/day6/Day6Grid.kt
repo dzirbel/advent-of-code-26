@@ -1,6 +1,6 @@
 package com.dominiczirbel.day6
 
-import com.dominiczirbel.lineSequence
+import com.dominiczirbel.readLines
 import kotlinx.io.Source
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -9,7 +9,7 @@ typealias Day6Grid = Map<Int, Set<Int>>
 
 fun Source.parseDay6Grid(): Day6Grid {
     return buildMap<Int, MutableSet<Int>> {
-        for (line in lineSequence()) {
+        for (line in readLines()) {
             val [head, tail] = line.split('-')
             val base = head.toInt()
             for (neighborString in tail.split(',')) {

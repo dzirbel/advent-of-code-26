@@ -1,7 +1,7 @@
 package com.dominiczirbel.day9
 
-import com.dominiczirbel.sourceOf
-import com.dominiczirbel.sourceOfText
+import com.dominiczirbel.InputSource
+import com.dominiczirbel.asSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -41,10 +41,10 @@ class Day9bTest {
             ..........
         """.trimIndent()
 
-        assertEquals(50104uL, day9b(sourceOfText(case1)))
-        assertEquals(20060uL, day9b(sourceOfText(case1b)))
-        assertEquals(662985uL, day9b(sourceOfText(case2)))
-        assertEquals(2663193uL, day9b(sourceOfText(case3)))
-        assertEquals(8697144750uL, sourceOf("inputs/day9.txt").use { source -> day9b(source) })
+        assertEquals(50104uL, day9b(case1.asSource()))
+        assertEquals(20060uL, day9b(case1b.asSource()))
+        assertEquals(662985uL, day9b(case2.asSource()))
+        assertEquals(2663193uL, day9b(case3.asSource()))
+        assertEquals(8697144750uL, day9b(InputSource(day = 9)))
     }
 }

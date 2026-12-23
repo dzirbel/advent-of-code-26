@@ -1,7 +1,7 @@
 package com.dominiczirbel.day8
 
-import com.dominiczirbel.sourceOf
-import com.dominiczirbel.sourceOfText
+import com.dominiczirbel.InputSource
+import com.dominiczirbel.asSource
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -13,8 +13,8 @@ class Day8bTest {
             Password start: 60
             Password length: 8
         """.trimIndent()
-        assertEquals("edebcaac", day8b(sourceOfText(case1)))
+        assertEquals("edebcaac", day8b(case1.asSource()))
 
-        assertEquals("vbwtwnjvbdtqwnjv", sourceOf("inputs/day8.txt").use { source -> day8b(source) })
+        assertEquals("vbwtwnjvbdtqwnjv", day8b(InputSource(day = 8)))
     }
 }

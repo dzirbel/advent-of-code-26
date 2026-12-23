@@ -8,7 +8,7 @@ import kotlin.math.roundToInt
 fun main(args: Array<String>) = runDay("7b", args)
 
 fun day7b(source: Source): Day7Location {
-    val instructions = source.readLines().map { line -> Day7Instruction.from(line) }
+    val instructions = source.readLines().map { line -> Day7Instruction.from(line) }.toList()
     val variables = instructions.flatMap { instruction ->
         when (instruction) {
             is Day7Instruction.Location -> listOf(instruction.id)

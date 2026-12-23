@@ -8,6 +8,7 @@ fun main(args: Array<String>) = runDay("12a", args)
 
 fun day12a(source: Source, expansions: Int = 8): Long {
     val rooms: Map<Char, Room> = source.readLines()
+        .toList()
         .splitBy("", "")
         .map { split -> Room.parse(split) }
         .associateBy { it.name }
