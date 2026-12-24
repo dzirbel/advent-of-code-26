@@ -29,4 +29,40 @@ class Day11aTest {
 
     @Test
     fun solution() = assertEquals(70726476L, day11a(InputSource(day = 11)))
+
+    @Test
+    fun neitherStrictComparisonIncludesEquality() {
+        val program = """
+            acc = acc + 1 if acc < 2026
+            acc = acc + -10 if acc > 2026
+        """.trimIndent()
+        assertEquals(2026L, day11a(program.asSource()))
+    }
+
+    @Test
+    fun eachConditionReadsTheUpdatedAccumulator() {
+        val program = """
+            acc = acc + -2029 if acc > 2025
+            acc = -10 - acc if acc < -2
+            acc = acc + 8 if acc < -6
+            acc = acc + 8 if acc < -6
+        """.trimIndent()
+        // 2026 -> -3 -> -7 -> 1. The repeated instruction is skipped.
+        assertEquals(1L, day11a(program.asSource()))
+    }
+
+    @Test
+    fun subtractionCanProduceALargeNegativeLocation() {
+        val program = """
+            acc = acc + 4000000000
+            acc = 20 - acc if acc > 4000000000
+        """.trimIndent()
+        assertEquals(-4_000_002_006L, day11a(program.asSource()))
+    }
+
+    @Test
+    fun repeatedInstructionsStopChangingTheAccumulatorAtTheThreshold() {
+        val program = "acc = acc + -1 if acc > 0\n".repeat(10_000)
+        assertEquals(0L, day11a(program.asSource()))
+    }
 }

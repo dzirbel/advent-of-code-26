@@ -38,4 +38,22 @@ class Day1bTest {
 
     @Test
     fun solution() = assertEquals(449414595, day1b(InputSource(day = 1)))
+
+    @Test
+    fun countsAllThreeSingletons() {
+        assertEquals(5 * 7 * 3, day1b(tiedGroups.asSource()))
+    }
+
+    @Test
+    fun oneExtraOccurrenceDisplacesAnIdInAnyOrder() {
+        for (ids in listOf(closeCounts, closeCounts.reversed(), closeCounts.sorted())) {
+            val input = ids.joinToString("\n")
+            assertEquals(3 * 2 * 19, day1b(input.asSource()), input)
+        }
+    }
+
+    @Test
+    fun skipsMissingIdsAndFindsALateSingleton() {
+        assertEquals(1_000_003 * 13 * 17, day1b(largeInventory.asSource()))
+    }
 }

@@ -92,4 +92,22 @@ class Day3bTest {
 
     @Test
     fun solution() = assertEquals(1865u, day3b(InputSource(day = 3)))
+
+    @Test
+    fun excludesSingleColumnsAndRhombusesWithUnequalDiagonals() {
+        assertEquals(0uL, day3b("#\n#\n#\n#".asSource()))
+        assertEquals(0uL, day3b("..#..\n#...#\n..#..".asSource()))
+    }
+
+    @Test
+    fun countsADiamondAtTheBottomOfATallMap() {
+        assertEquals(1uL, day3b("...\n...\n.#.\n#.#\n.#.".asSource()))
+    }
+
+    @Test
+    fun denseMapSpansMoreThanOneMachineWord() {
+        // A full n by n lattice contains n²(n² - 1)/12 squares, including rotations.
+        val grid = List(65) { "#".repeat(65) }.joinToString("\n")
+        assertEquals(1_487_200uL, day3b(grid.asSource()))
+    }
 }

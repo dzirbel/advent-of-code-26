@@ -38,4 +38,22 @@ class Day1aTest {
 
     @Test
     fun solution() = assertEquals(369234600, day1a(InputSource(day = 1)))
+
+    @Test
+    fun countsEachTiedLeaderOnce() {
+        assertEquals(61 * 2 * 13, day1a(tiedGroups.asSource()))
+    }
+
+    @Test
+    fun oneExtraOccurrenceDecidesThirdPlaceInAnyOrder() {
+        for (ids in listOf(closeCounts, closeCounts.reversed(), closeCounts.sorted())) {
+            val input = ids.joinToString("\n")
+            assertEquals(7 * 13 * 17, day1a(input.asSource()), input)
+        }
+    }
+
+    @Test
+    fun handlesSparseIdsAndCountsBeyondOneByte() {
+        assertEquals(5 * 100_003 * 11, day1a(largeInventory.asSource()))
+    }
 }

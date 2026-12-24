@@ -33,4 +33,15 @@ class Day4aTest {
         assertEquals(1, day4a("??b?????".asSource()))
         assertEquals(1, day4a("???".asSource()))
     }
+
+    @Test
+    fun eachLineRequiresItsOwnInstructionsEvenWhenRepeated() {
+        assertEquals(4, day4a("r\nr\n?\n?\n".asSource()))
+    }
+
+    @Test
+    fun wildcardsCannotBridgeConflictingKnownColors() {
+        // Positions 2 and 6 conflict for periods one and two. A three-color program works.
+        assertEquals(3, day4a("?r???b".asSource()))
+    }
 }

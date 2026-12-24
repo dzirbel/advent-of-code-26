@@ -103,4 +103,22 @@ class Day3aTest {
 
     @Test
     fun solution() = assertEquals(382u, day3a(InputSource(day = 3)))
+
+    @Test
+    fun excludesSingleRowsAndDiamonds() {
+        assertEquals(0uL, day3a("####".asSource()))
+        assertEquals(0uL, day3a(".#.\n#.#\n.#.".asSource()))
+    }
+
+    @Test
+    fun countsAdjacentSquaresAtTheRightEdgeOfAWideMap() {
+        assertEquals(2uL, day3a("....###\n....###".asSource()))
+    }
+
+    @Test
+    fun denseMapSpansMoreThanOneMachineWord() {
+        // There are k² placements of a square of side 65 - k, for k from 1 to 64.
+        val grid = List(65) { "#".repeat(65) }.joinToString("\n")
+        assertEquals(89_440uL, day3a(grid.asSource()))
+    }
 }

@@ -1,9 +1,19 @@
 package com.dominiczirbel.day11
 
+import com.dominiczirbel.KnownIssue
+import org.junit.experimental.categories.Category
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class SparseSetTest {
+    @Category(KnownIssue::class)
+    @Test
+    fun bridgingAGapPreservesTheFarEndOfAnOverlappingRange() {
+        // Adding 3..6 touches 1..2 and overlaps 5..8. The current merge drops 7 and 8.
+        val set = SparseSet() + (1L..2L) + (5L..8L) + (3L..6L)
+        assertEquals((1L..8L).toSet(), set.toSet())
+    }
+
     @Test
     fun test() {
         var set = SparseSet()

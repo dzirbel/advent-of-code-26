@@ -33,3 +33,33 @@ for (file in fileTree("src/main")) {
     val name = file.nameWithoutExtension
     registerRun("run$name", "day${match.groupValues[1]}.${name}Kt")
 }
+
+//tasks.withType<Test>().configureEach {
+//    inputs.dir("inputs").withPathSensitivity(PathSensitivity.RELATIVE)
+//}
+
+private val knownIssue = "com.dominiczirbel.KnownIssue"
+
+tasks.test {
+    useJUnit { excludeCategories(knownIssue) }
+}
+
+private fun registerTestSuite(
+    name: String,
+    summary: String,
+    configure: JUnitOptions.() -> Unit,
+) = tasks.register<Test>(name) {
+    group = "verification"
+    description = summary
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    useJUnit(configure)
+}
+
+registerTestSuite("quickTest", "Run the test suite without slow cases") {
+    excludeCategories(knownIssue, "com.dominiczirbel.SlowTest")
+}
+
+registerTestSuite("knownIssues", "Reproduce known solver failures") {
+    includeCategories(knownIssue)
+}

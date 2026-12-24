@@ -2,6 +2,7 @@ package com.dominiczirbel.day6
 
 import com.dominiczirbel.InputSource
 import com.dominiczirbel.asSource
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -27,39 +28,32 @@ class Day6aTest {
 
     @Test
     fun fiveByFiveGrid() {
-        /*
-        1  2  3  4  5
-        6  7  8  9  10
-        11 12 13 14 15
-        16 17 18 19 20
-        21 22 23 24 25
-        */
-        val grid = """
-            1-2,6
-            2-3,7
-            3-4,8
-            4-5,9
-            5-10
-            6-7,11
-            7-8,12
-            8-9,13
-            9-10,14
-            10-15
-            11-12,16
-            12-13,17
-            13-14,18
-            14-15,19
-            15-20
-            16-17,21
-            17-18,22
-            18-19,23
-            19-20
-            21-22
-            22-23
-            23-24
-            24-25
-        """.trimIndent()
+        assertEquals(13, day6a(fiveByFiveGridInput.asSource()))
+    }
 
-        assertEquals(13, day6a(grid.asSource()))
+    @Test
+    fun aWireListedInBothDirectionsIsStillOneConnection() {
+        val grid = """
+            1-2,4
+            2-1,3,5
+            3-2,6
+            4-1,5,7
+            5-2,4,6,8
+            6-3,5,9
+            7-4,8
+            8-5,7,9
+            9-6,8
+        """.trimIndent()
+        assertEquals(5, day6a(grid.asSource()))
+    }
+
+    @Test
+    fun shuffledLabelsAndWireOrderPreserveThePhysicalCenter() {
+        for (width in listOf(3, 5, 7, 11, 31)) {
+            val random = Random(width)
+            val ids = (1..width * width).shuffled(random)
+            val input = wiring(width, ids).lines().shuffled(random).joinToString("\n")
+            assertEquals(ids[ids.size / 2], day6a(input.asSource()), "width=$width")
+        }
     }
 }
